@@ -71,7 +71,7 @@ If you turn off **AI features** entirely, the app makes no AI requests at all.
 On by default; you can turn it off in **Settings → About → Check for updates automatically**.
 
 At most once a day when you open the app, and whenever you tap **Check now**, Pixel Disc downloads a small file
-(`version.json`) from the public Pixel Disc releases page on GitHub to see whether a newer
+(`version2.json`) from the public Pixel Disc releases page on GitHub to see whether a newer
 version exists. If you choose to update, the new app file is downloaded from GitHub too.
 No information about you, your device or your music is sent; like any website, GitHub can see
 your device's **IP address** and the app's name and version. See the

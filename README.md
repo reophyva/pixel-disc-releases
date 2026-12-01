@@ -11,6 +11,10 @@
 
 </div>
 
+> [!IMPORTANT]
+> **Already using version 1.1.1 or older? Back up before you uninstall.** Because of a technical problem with the signing key, older versions can't update by themselves.
+> **[Follow the move guide →](MOVE.md)** It takes about five minutes. Your current app keeps working, so there's no rush.
+
 Pixel Disc is an offline music player for Android that plays the music **you own** — the files
 on your phone. No account, no streaming, no ads and no tracking. It's built for hi-res and
 lossless libraries, with smooth crossfades, synced lyrics from your own files, smart mixes and
@@ -58,7 +62,7 @@ listening stats, all in a clean, modern design.
 ### 🎨 Appearance
 - Light, dark, follow the system, or **switch automatically by the time of day**.
 - Five accent colours, three backgrounds, frosted-glass or solid cards, pure-black (AMOLED) mode, corner styles and animation levels.
-- A layout made for tablets, and smooth on high-refresh-rate screens.
+- A layout made for tablets, with a floating side bar and player, and smooth on high-refresh-rate screens.
 
 ### 🤖 AI playlist maker (optional)
 - Describe a mix — “chill evening, 1 hour” — and Pixel Disc builds it from your library, **on your device**.
@@ -115,9 +119,11 @@ update is checked before installing: its SHA-256 checksum must match, and it mus
 same developer certificate as the app you already have. You can also check manually, or turn the
 automatic check off, in **Settings → About**.
 
+Updating from **1.1.1 or older**? Those versions need a one-time **[move](MOVE.md)**.
+
 ## 🔐 Verify your download
 
-Each release lists the SHA-256 checksum of the APK (also inside `version.json`). To check it:
+Each release lists the SHA-256 checksum of the APK (also inside `version2.json`). To check it:
 
 - **Windows (PowerShell):** `Get-FileHash .\PixelDisc-vX.Y.Z.apk -Algorithm SHA256`
 - **macOS / Linux:** `shasum -a 256 PixelDisc-vX.Y.Z.apk`
@@ -127,11 +133,11 @@ The result must match the checksum on the release page exactly.
 ### Signing certificate
 
 The checksum proves the file matches the release page. The **signing certificate** proves the app
-was made by the Pixel Disc developer, even if a download page were tampered with. Every official
-Pixel Disc APK is signed with this certificate:
+was made by the Pixel Disc developer, even if a download page were tampered with. From version 1.1.2,
+every official Pixel Disc APK is signed with this certificate:
 
 ```
-SHA-256: c5:5d:05:db:c0:04:71:c6:29:1f:10:98:61:99:5d:8b:d6:12:76:c1:2d:b1:62:8d:72:07:96:e9:1a:d2:b1:55
+SHA-256: 58:39:ad:76:2b:c5:25:f0:b6:94:f4:a8:97:a8:53:11:a1:78:b1:44:d8:b0:c5:93:b5:ea:d1:a9:7f:86:e3:b6
 ```
 
 To check it, use `apksigner` from the Android SDK build-tools:
@@ -141,9 +147,18 @@ apksigner verify --print-certs PixelDisc-vX.Y.Z.apk
 ```
 
 The line `Signer #1 certificate SHA-256 digest:` must show
-`c55d05dbc00471c6291f109861995d8bd61276c12db1628d720796e91ad2b155`. If it shows anything else,
+`5839ad762bc525f0b694f4a897a85311a178b144d8b0c593b5ead1a97f86e3b6`. If it shows anything else,
 **don't install it**. The app's built-in updater checks this automatically, and Android itself
 refuses to update Pixel Disc with an APK signed by a different certificate.
+
+<details><summary>Versions 1.0.0 to 1.1.1</summary>
+
+These were signed with an earlier certificate, whose key was lost ([what happened](MOVE.md#why-did-this-happen)). **Don't install any newly published app signed with it.**
+
+```
+SHA-256: c5:5d:05:db:c0:04:71:c6:29:1f:10:98:61:99:5d:8b:d6:12:76:c1:2d:b1:62:8d:72:07:96:e9:1a:d2:b1:55
+```
+</details>
 
 ## 🛡️ Privacy
 
