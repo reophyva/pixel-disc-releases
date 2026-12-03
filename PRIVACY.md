@@ -1,6 +1,6 @@
 # Pixel Disc – Privacy Policy
 
-_Last updated: 26 November 2026_
+_Last updated: 3 December 2026_
 
 Pixel Disc is a music player for Android that plays the music stored on your own device.
 It is made by ReOpHyVa. This page explains what data the app uses and when anything leaves
@@ -9,11 +9,12 @@ your phone.
 ## The short version
 
 - Your music, playlists, favourites, play counts and listening history stay **on your device**.
-- Pixel Disc has **no ads, no analytics, no tracking** and no user accounts.
-- Only two optional features ever send anything about your music over the internet, and both
+- Pixel Disc has **no ads, no analytics, no tracking** and no user accounts of its own.
+- Only three optional features ever send anything about your music over the internet, and all
   are **off unless you turn them on**:
   1. **Artist photos & bios** (sends artist names to Wikipedia)
   2. **Claude for AI Mix** (sends your request and a song list to Anthropic, using your own key)
+  3. **Google Drive backups** (uploads your Pixel Disc backups to your own Google Drive; not available yet)
 - To offer updates, the app checks GitHub **at most once a day** for a newer version. This sends nothing
   about you or your music, and you can turn it off.
 
@@ -66,6 +67,28 @@ and is excluded from Android's automatic Google backup.
 
 If you turn off **AI features** entirely, the app makes no AI requests at all.
 
+### Google Drive backups (Google)
+
+*Not available yet: this section describes it for a coming version.* Off by default. You can connect it in **Settings → General → Backup & restore → Google Drive**.
+
+When you connect, Google asks you to sign in and to allow Pixel Disc to use **only the files it
+creates** in your Drive (the `drive.file` permission). Pixel Disc can't see or change anything
+else in your Drive.
+
+While it's connected, Pixel Disc uploads its backup files (the same files described under
+**Backups** below, including your playlist pictures in full quality) to a folder called
+**Pixel Disc Backups** in your Drive: once right after you connect, when you tap **Back up now** or
+**Upload now**, and with your automatic backups. It keeps the newest 7 there and deletes older Pixel Disc backups. It also reads
+your Google account's name, email address and Drive storage use, to show them in Settings.
+These stay on your device.
+
+Everything goes directly from your device to Google, never through a server of ours. Google
+sees your device's **IP address**. Your use of Drive is covered by the
+[Google Privacy Policy](https://policies.google.com/privacy).
+
+**Disconnect** turns uploads off and withdraws Pixel Disc's access. The backups already in your
+Drive stay there until you delete them.
+
 ### Update checks (GitHub)
 
 On by default; you can turn it off in **Settings → About → Check for updates automatically**.
@@ -83,8 +106,13 @@ genuine (its checksum, and that it's signed by the Pixel Disc developer).
 ## Backups
 
 - **Pixel Disc backups** (Settings → General → Backup & restore) are saved where you choose:
-  the app's own storage or a folder you pick. They contain playlists, favourites, play counts,
-  listening history and settings, never your API key. Pixel Disc does not upload them anywhere.
+  the app's own storage or a folder you pick, and also in your Google Drive if you connected it
+  (see above). They contain playlists and the pictures you chose for them (in full quality; the
+  location where a photo was taken is removed when you pick it, except in HEIC photos, which
+  Android can't edit), favourites, play
+  counts, listening history and settings, and a list of the songs in your library (title, artist,
+  length) used to match songs again after a restore; never your API key. Pixel Disc uploads them nowhere
+  else.
 - **Android's own backup:** if you have Google backup turned on for your phone, Android may
   back up the app's settings and data to your Google account, as it does for most apps. This
   includes the on-device diagnostics log, which contains your phone's make and model, Android
@@ -95,6 +123,8 @@ genuine (its checksum, and that it's signed by the Pixel Disc developer).
 - **Music and audio:** to find and play the music on your device.
 - **Notifications:** to show playback controls in the notification shade and on the lock screen.
 - **Internet:** used only for the optional features above and for update checks.
+- **Google Play services** (used through Google's sign-in library) handles signing in to Google
+  for Drive backups.
 - **Install apps:** used only to install a Pixel Disc update you've agreed to.
 - **Foreground service and wake lock:** keep music playing with the screen off, and finish an
   update download in the background.
