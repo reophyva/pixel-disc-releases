@@ -9,7 +9,7 @@ Because of a technical problem with the app's signing key, **version 1.1.1 and o
 1. **Save a backup.** In your current Pixel Disc: Settings → General → Backup & restore → **Save as file**. Choose **Downloads**, and wait until you see **Backup saved**.
    Use only *Save as file*. Backups made with "Back up now" or automatically can be deleted together with the app.
 2. **Check the file.** Open your Files app → Downloads. `PixelDiscBackup-….zip` must be there. **Open it:** you should see `library_index.json`, and `playlists.json` if you have playlists. (Android sometimes shows the size as "0 B" even when the file is fine, so opening it is the real check.) **Copy it to a second place** too (Drive, PC or another phone). If anything looks wrong, **stop and don't uninstall**.
-3. **Download** `PixelDisc-v1.1.2.apk` from the [releases page](https://github.com/reophyva/pixel-disc-releases/releases/latest).
+3. **Download** `PixelDisc-v1.0.apk` from the [releases page](https://github.com/reophyva/pixel-disc-releases/releases/latest).
 4. **Uninstall** the old Pixel Disc.
 5. **Install** the new one and finish the setup **without** restoring. Allow music access, choose the same music folders, and wait until your songs appear.
 6. **Restore.** Settings → General → Backup & restore → **Restore from backup…**, and pick your file. Wait for **Backup restored**. Then close Pixel Disc completely and open it again.
