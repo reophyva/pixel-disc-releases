@@ -1,10 +1,10 @@
 # Pixel Disc – Privacy Policy
 
-_Last updated: 3 December 2026_
+_Last updated: 25 December 2026_
 
-Pixel Disc is a music player for Android that plays the music stored on your own device.
+Pixel Disc is a music player for Android and Windows that plays the music stored on your own device.
 It is made by ReOpHyVa. This page explains what data the app uses and when anything leaves
-your phone.
+your phone or PC. "Your device" below means either one.
 
 ## The short version
 
@@ -26,7 +26,7 @@ your phone.
   a `.lrc` file with the same name next to the song, or a `.lrc` file you pick yourself.
   Pixel Disc never looks up lyrics online.
 - **Playlists, favourites, play counts, listening history and settings** are stored in the
-  app's private storage.
+  app's private storage (on Windows: the folder `%APPDATA%\Pixel Disc`).
 - **Diagnostics log:** errors and crashes are recorded on your device only. Nothing is sent
   anywhere unless you choose to copy or share the log yourself.
 
@@ -54,7 +54,7 @@ create an AI mix Pixel Disc sends to Anthropic:
 - the text of your request (for example "chill evening, 1 hour"), and
 - a list of up to 700 songs from your library: title, artist, genre, year, length, whether the
   song is hi-res, whether it's one of your favourites, and an internal song number (used only to
-  match Claude's answer to your songs; it means nothing outside your phone).
+  match Claude's answer to your songs; it means nothing outside your device).
 
 This is sent directly from your device to Anthropic's API using **your** key; it does not pass
 through any server of ours. Anthropic can see your device's **IP address**. Your use of the API
@@ -62,7 +62,7 @@ is covered by your agreement with Anthropic and the
 [Anthropic Privacy Policy](https://www.anthropic.com/legal/privacy).
 
 Your API key is stored only on your device, encrypted with a key kept in Android's secure
-key storage (Android Keystore). It is never included in Pixel Disc's backup files
+key storage (Android Keystore), or on Windows with Windows' own encryption (DPAPI) for your Windows account. It is never included in Pixel Disc's backup files
 and is excluded from Android's automatic Google backup.
 
 If you turn off **AI features** entirely, the app makes no AI requests at all.
@@ -94,14 +94,14 @@ Drive stay there until you delete them.
 On by default; you can turn it off in **Settings → About → Check for updates automatically**.
 
 At most once a day when you open the app, and whenever you tap **Check now**, Pixel Disc downloads a small file
-(`version2.json`) from the public Pixel Disc releases page on GitHub to see whether a newer
+(`version2.json`, or `windows.json` on Windows) from the public Pixel Disc releases page on GitHub to see whether a newer
 version exists. If you choose to update, the new app file is downloaded from GitHub too.
 No information about you, your device or your music is sent; like any website, GitHub can see
 your device's **IP address** and the app's name and version. See the
 [GitHub Privacy Statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
 
 Updates are installed only when you agree, and only after the app has checked that the file is
-genuine (its checksum, and that it's signed by the Pixel Disc developer).
+genuine (its checksum, and on Android also that it's signed by the Pixel Disc developer).
 
 ## Backups
 
@@ -118,7 +118,7 @@ genuine (its checksum, and that it's signed by the Pixel Disc developer).
   includes the on-device diagnostics log, which contains your phone's make and model, Android
   version and app version. Your API key is excluded.
 
-## Permissions
+## Permissions (Android)
 
 - **Music and audio:** to find and play the music on your device.
 - **Notifications:** to show playback controls in the notification shade and on the lock screen.
@@ -131,13 +131,19 @@ genuine (its checksum, and that it's signed by the Pixel Disc developer).
 - **Run at startup:** lets scheduled backups and update checks continue after the phone restarts.
 - **Network state:** checks whether you're online before using the optional internet features.
 
+## On Windows
+
+- Windows asks for no permissions for these features. Pixel Disc reads the music folders you choose, or your Windows
+  Music folder if you choose none.
+- Google Drive backups and Android's own backup don't exist in the Windows app.
+
 ## Your rights (GDPR, Jordan's Personal Data Protection Law, CCPA)
 
 Depending on where you live, laws such as the EU GDPR, Jordan's Personal Data Protection Law
 (Law No. 24 of 2023) and the California Consumer Privacy Act give you rights over your personal
 data, such as access and deletion. Pixel Disc has no servers and holds no data about you, so
 there is usually nothing for us to give or delete: everything is on your device, and you can
-delete it by clearing the app's data or uninstalling it. For any question or request, write to
+delete it by clearing the app's data or uninstalling it (on Windows, also delete the folder `%APPDATA%\Pixel Disc`). For any question or request, write to
 the contact address below. Pixel Disc does not sell or share personal information.
 
 ## Children

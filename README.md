@@ -6,13 +6,14 @@
 
 [![Latest release](https://img.shields.io/github/v/release/reophyva/pixel-disc-releases?label=latest&color=4F8DFF)](https://github.com/reophyva/pixel-disc-releases/releases/latest)
 [![Android](https://img.shields.io/badge/Android-10%2B-3DDC84?logo=android&logoColor=white)](#-requirements)
+[![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)](#-pixel-disc-for-windows)
 [![Downloads](https://img.shields.io/github/downloads/reophyva/pixel-disc-releases/total?color=8A6CFF)](https://github.com/reophyva/pixel-disc-releases/releases)
 [![No ads · No tracking](https://img.shields.io/badge/ads%20%26%20tracking-none-success)](PRIVACY.md)
 
 </div>
 
-Pixel Disc is an offline music player for Android that plays the music **you own** — the files
-on your phone. No account, no streaming, no ads and no tracking. It's built for hi-res and
+Pixel Disc is an offline music player for **Android and Windows** that plays the music **you own** — the files
+on your phone or PC. No account, no streaming, no ads and no tracking. It's built for hi-res and
 lossless libraries, with smooth crossfades, synced lyrics from your own files, smart mixes and
 listening stats, all in a clean, modern design.
 
@@ -75,7 +76,33 @@ listening stats, all in a clean, modern design.
 
 ---
 
-## 📸 Screenshots
+## 💻 Pixel Disc for Windows
+
+The same player on your PC: your library, playlists, synced lyrics, queue, crossfade, equalizer, stats, recaps and AI playlists,
+with a layout made for a desktop.
+
+<p align="center"><img src="screenshots/windows-home.png" width="820" alt="Pixel Disc for Windows: Home"></p>
+
+- **Made for a mouse and a big window:** a sidebar with your playlists, a sortable song table, right-click menus, keyboard shortcuts and a side panel for lyrics, the queue and the song playing now.
+- **Full screen** with a big cover beside your lyrics or queue (F11, or the button).
+- **On-screen card:** a small player over your other programs, in the corner you pick, with two buttons you choose. It never takes your keyboard.
+- **Light while you game:** when the app is minimised or behind a full-screen program, its animations stop and it gives memory back. The music goes on.
+- **Media keys**, a tray icon with controls, and an option to keep playing when the window is closed.
+- **Exclusive mode** (optional) sends the sound straight to your sound device. Crossfade pauses in this mode.
+- **Move between phone and PC:** a backup made on one can be restored on the other.
+
+**Different from the phone app:** there is no Android Auto or Wear OS, the equalizer has five fixed bands, and deleted songs go to the Recycle Bin.
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="screenshots/windows-library.png" width="410" alt="Library with lyrics on Windows"><br><b>Library with lyrics beside it</b></td>
+    <td align="center" width="50%"><img src="screenshots/windows-player.png" width="410" alt="Now playing on Windows"><br><b>Now playing</b></td>
+  </tr>
+</table>
+
+---
+
+## 📸 Android screenshots
 
 <table>
   <tr>
@@ -99,17 +126,29 @@ listening stats, all in a clean, modern design.
 
 ## 📋 Requirements
 
-- **Android 10 or newer** (API level 29+)
-- Music files stored on your device or SD card
+- **Android:** Android 10 or newer (API level 29+), with music files on your device or SD card
+- **Windows:** Windows 10 or 11, 64-bit (tested on Windows 11), with music files on your PC
 
 ## 📥 Install
+
+### Android
 
 1. Open the **[latest release](https://github.com/reophyva/pixel-disc-releases/releases/latest)** on your phone and download `PixelDisc-vX.Y.Z.apk`.
 2. Open the downloaded file. If Android asks, allow **“Install unknown apps”** for your browser or file manager, then go back.
 3. Tap **Install**, open Pixel Disc and follow the short setup.
 
+### Windows
+
+1. Open the **[latest release](https://github.com/reophyva/pixel-disc-releases/releases/latest)** and download `PixelDisc-Windows-vX.Y.msi`.
+2. Open the file and follow the setup. It needs no administrator rights.
+3. If Windows shows a blue **“Windows protected your PC”** message, that's because the setup isn't signed with a paid Windows certificate yet. Check that you downloaded it from this page, then choose **More info → Run anyway**.
+
 ### Updates
 Pixel Disc checks for new versions automatically (at most once a day) and shows what's new.
+
+**On Windows**, tap **Update now**: the app downloads the new setup, checks its SHA-256 checksum and opens it.
+
+**On Android:**
 Tap **Update now**, and the first time, allow **“Install unknown apps”** for Pixel Disc. Every
 update is checked before installing: its SHA-256 checksum must match, and it must be signed by the
 same developer certificate as the app you already have. You can also check manually, or turn the
@@ -117,14 +156,14 @@ automatic check off, in **Settings → About**.
 
 ## 🔐 Verify your download
 
-Each release lists the SHA-256 checksum of the APK (also inside `version2.json`). To check it:
+Each release lists the SHA-256 checksum of the APK and the Windows setup. To check a file, use its name here:
 
 - **Windows (PowerShell):** `Get-FileHash .\PixelDisc-vX.Y.Z.apk -Algorithm SHA256`
 - **macOS / Linux:** `shasum -a 256 PixelDisc-vX.Y.Z.apk`
 
 The result must match the checksum on the release page exactly.
 
-### Signing certificate
+### Signing certificate (Android)
 
 The checksum proves the file matches the release page. The **signing certificate** proves the app
 was made by the Pixel Disc developer, even if a download page were tampered with. From version 1.1.2,
