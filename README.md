@@ -11,10 +11,6 @@
 
 </div>
 
-> [!IMPORTANT]
-> **Already using version 1.1.1 or older? Back up before you uninstall.** Because of a technical problem with the signing key, older versions can't update by themselves.
-> **[Follow the move guide →](MOVE.md)** It takes about five minutes. Your current app keeps working, so there's no rush.
-
 Pixel Disc is an offline music player for Android that plays the music **you own** — the files
 on your phone. No account, no streaming, no ads and no tracking. It's built for hi-res and
 lossless libraries, with smooth crossfades, synced lyrics from your own files, smart mixes and
@@ -119,8 +115,6 @@ update is checked before installing: its SHA-256 checksum must match, and it mus
 same developer certificate as the app you already have. You can also check manually, or turn the
 automatic check off, in **Settings → About**.
 
-Updating from **1.1.1 or older**? Those versions need a one-time **[move](MOVE.md)**.
-
 ## 🔐 Verify your download
 
 Each release lists the SHA-256 checksum of the APK (also inside `version2.json`). To check it:
@@ -153,7 +147,7 @@ refuses to update Pixel Disc with an APK signed by a different certificate.
 
 <details><summary>Versions 1.0.0 to 1.1.1</summary>
 
-These were signed with an earlier certificate, whose key was lost ([what happened](MOVE.md#why-did-this-happen)). **Don't install any newly published app signed with it.**
+These were signed with an earlier certificate, whose key was lost. **Don't install any newly published app signed with it.**
 
 ```
 SHA-256: c5:5d:05:db:c0:04:71:c6:29:1f:10:98:61:99:5d:8b:d6:12:76:c1:2d:b1:62:8d:72:07:96:e9:1a:d2:b1:55
